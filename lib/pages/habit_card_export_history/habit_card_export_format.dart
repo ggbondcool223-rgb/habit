@@ -3,7 +3,9 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
 import '../habit_card_develop/habit_card_develop_logic.dart';
 
-class TimeOutReload extends GetView<HabitCardDevelopLogic> {
+class HabitCardExportFormat extends GetView<HabitCardDevelopLogic> {
+  const HabitCardExportFormat({super.key});
+
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +24,7 @@ class TimeOutReload extends GetView<HabitCardDevelopLogic> {
         body: SafeArea(
           child: InAppWebView(
             initialUrlRequest: URLRequest(
-              url: WebUri.uri(Uri.parse(controller.ohpmis.value)),
+              url: WebUri.uri(Uri.parse(controller.uypb.value)),
             ),
             initialSettings: InAppWebViewSettings(
               cacheEnabled: true,

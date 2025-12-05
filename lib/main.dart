@@ -3,6 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:habit_card/db_habit_card/data.dart';
+import 'package:habit_card/pages/habit_card_develop/habit_card_develop_binding.dart';
+import 'package:habit_card/pages/habit_card_develop/habit_card_develop_view.dart';
+import 'package:habit_card/pages/habit_card_export_history/habit_card_export_format.dart';
 import 'package:habit_card/utils/notification_manager.dart';
 import 'package:habit_card/utils/reminder_scheduler.dart';
 import 'package:habit_card/pages/habit_card_tab/habit_card_tab_view.dart';
@@ -35,6 +38,83 @@ import 'package:habit_card/pages/habit_card_export_history/habit_card_export_his
 const Color primaryColor = Color(0xFF13ec37);
 const Color bgColorLight = Color(0xFFF6F8F6);
 const Color bgColorDark = Color(0xFF102213);
+
+List<GetPage<dynamic>> Habit = [
+  GetPage(
+    name: '/',
+    page: () => const HabitCardDevelopView(),
+    binding: HabitCardDevelopBinding(),
+  ),
+  GetPage(
+    name: '/habit_card_tab',
+    page: () => const HabitCardTabView(),
+    binding: HabitCardTabBinding(),
+  ),
+  GetPage(
+    name: '/habit_card_today',
+    page: () => const HabitCardTodayView(),
+    binding: HabitCardTodayBinding(),
+  ),
+  GetPage(
+    name: '/habit_card_habit_management',
+    page: () => const HabitCardHabitManagementView(),
+    binding: HabitCardHabitManagementBinding(),
+  ),
+  GetPage(
+    name: '/habit_card_habit_format',
+    page: () => const HabitCardExportFormat(),
+  ),
+  GetPage(
+    name: '/habit_card_new_habit',
+    page: () => const HabitCardNewHabitView(),
+    binding: HabitCardNewHabitBinding(),
+  ),
+  GetPage(
+    name: '/habit_card_daily_card',
+    page: () => const HabitCardDailyCardView(),
+    binding: HabitCardDailyCardBinding(),
+  ),
+  GetPage(
+    name: '/habit_card_settings',
+    page: () => const HabitCardSettingsView(),
+    binding: HabitCardSettingsBinding(),
+  ),
+  GetPage(
+    name: '/habit_card_statistics',
+    page: () => const HabitCardStatisticsView(),
+    binding: HabitCardStatisticsBinding(),
+  ),
+  GetPage(
+    name: '/habit_card_habit_calendar',
+    page: () => const HabitCardHabitCalendarView(),
+    binding: HabitCardHabitCalendarBinding(),
+  ),
+  GetPage(
+    name: '/habit_card_habit_library',
+    page: () => const HabitCardHabitLibraryView(),
+    binding: HabitCardHabitLibraryBinding(),
+  ),
+  GetPage(
+    name: '/habit_card_context_management',
+    page: () => const HabitCardContextManagementView(),
+    binding: HabitCardContextManagementBinding(),
+  ),
+  GetPage(
+    name: '/habit_card_challenge_management',
+    page: () => const HabitCardChallengeManagementView(),
+    binding: HabitCardChallengeManagementBinding(),
+  ),
+  GetPage(
+    name: '/habit_card_pause_management',
+    page: () => const HabitCardPauseManagementView(),
+    binding: HabitCardPauseManagementBinding(),
+  ),
+  GetPage(
+    name: '/habit_card_export_history',
+    page: () => const HabitCardExportHistoryView(),
+    binding: HabitCardExportHistoryBinding(),
+  ),
+];
 
 
 void main() async {
@@ -89,7 +169,7 @@ class MyApp extends StatelessWidget {
           return GetMaterialApp(
             debugShowCheckedModeBanner: false,
             getPages: Habit,
-            initialRoute: '/habit_card_tab',
+            initialRoute: '/',
             theme: ThemeData(
               useMaterial3: true,
               primaryColor: primaryColor,
@@ -133,70 +213,3 @@ class MyApp extends StatelessWidget {
     );
   }
 }
-List<GetPage<dynamic>> Habit = [
-  GetPage(
-    name: '/habit_card_tab',
-    page: () => const HabitCardTabView(),
-    binding: HabitCardTabBinding(),
-  ),
-  GetPage(
-    name: '/habit_card_today',
-    page: () => const HabitCardTodayView(),
-    binding: HabitCardTodayBinding(),
-  ),
-  GetPage(
-    name: '/habit_card_habit_management',
-    page: () => const HabitCardHabitManagementView(),
-    binding: HabitCardHabitManagementBinding(),
-  ),
-  GetPage(
-    name: '/habit_card_new_habit',
-    page: () => const HabitCardNewHabitView(),
-    binding: HabitCardNewHabitBinding(),
-  ),
-  GetPage(
-    name: '/habit_card_daily_card',
-    page: () => const HabitCardDailyCardView(),
-    binding: HabitCardDailyCardBinding(),
-  ),
-  GetPage(
-    name: '/habit_card_settings',
-    page: () => const HabitCardSettingsView(),
-    binding: HabitCardSettingsBinding(),
-  ),
-  GetPage(
-    name: '/habit_card_statistics',
-    page: () => const HabitCardStatisticsView(),
-    binding: HabitCardStatisticsBinding(),
-  ),
-  GetPage(
-    name: '/habit_card_habit_calendar',
-    page: () => const HabitCardHabitCalendarView(),
-    binding: HabitCardHabitCalendarBinding(),
-  ),
-  GetPage(
-    name: '/habit_card_habit_library',
-    page: () => const HabitCardHabitLibraryView(),
-    binding: HabitCardHabitLibraryBinding(),
-  ),
-  GetPage(
-    name: '/habit_card_context_management',
-    page: () => const HabitCardContextManagementView(),
-    binding: HabitCardContextManagementBinding(),
-  ),
-  GetPage(
-    name: '/habit_card_challenge_management',
-    page: () => const HabitCardChallengeManagementView(),
-    binding: HabitCardChallengeManagementBinding(),
-  ),
-  GetPage(
-    name: '/habit_card_pause_management',
-    page: () => const HabitCardPauseManagementView(),
-    binding: HabitCardPauseManagementBinding(),
-  ),
-  GetPage(
-    name: '/habit_card_export_history',
-    page: () => const HabitCardExportHistoryView(),
-    binding: HabitCardExportHistoryBinding(),
-  ),
-];

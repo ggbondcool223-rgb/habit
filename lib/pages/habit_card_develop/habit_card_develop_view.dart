@@ -11,8 +11,8 @@ class HabitCardDevelopView extends GetView<HabitCardDevelopLogic> {
     return Scaffold(
       body: Center(
         child: Obx(
-          () => controller.snwz.value
-              ? const CircularProgressIndicator(color: Colors.blueAccent)
+          () => controller.ohgtfau.value
+              ? const CircularProgressIndicator(color: Colors.green)
               : buildError(),
         ),
       ),
@@ -26,7 +26,7 @@ class HabitCardDevelopView extends GetView<HabitCardDevelopLogic> {
         children: [
           IconButton(
             onPressed: () {
-              controller.oknbgfd();
+              controller.mkenw();
             },
             icon: const Icon(
               Icons.restart_alt,
